@@ -1,0 +1,1 @@
+import"../ui-B9B2iJ8w.js";import{i as o}from"../shell-VG5Lo5fR.js?v=9";import{m as t}from"../project-showcase-v2.js";import"../forms-DkOWG7g1.js";const{user:e}=await o("hod","projects","Project Showcase");await t(document.getElementById("content"),{role:"hod",user:e});

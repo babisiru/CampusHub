@@ -1,0 +1,1 @@
+import"../ui-B9B2iJ8w.js";import{i as t}from"../shell-VG5Lo5fR.js?v=9";import{m as o}from"../clubs-D6EyRe-C.js?v=3";import"../forms-DkOWG7g1.js";await t("hod","clubs","Clubs");await o(document.getElementById("content"),{role:"hod"});

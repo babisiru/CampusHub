@@ -1,0 +1,1 @@
+import"../ui-B9B2iJ8w.js";import{i as o}from"../shell-VG5Lo5fR.js?v=9";import{m as t}from"../approvals-D8OXhDl8.js";import"../forms-DkOWG7g1.js";await o("hod","approvals","Approvals");await t(document.getElementById("content"),{role:"hod"});
