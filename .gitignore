@@ -1,0 +1,20 @@
+# Runtime sessions & local secrets
+backend/storage/sessions/*
+!backend/storage/sessions/.gitkeep
+
+# Database dumps/backups (contain user data & hashes — never commit to public repo)
+backend/storage/backups/*.sql
+backend/storage/backups/*.sql.gz
+backend/storage/backups/*.sha256
+!backend/storage/backups/.gitkeep
+
+# User-uploaded files
+backend/storage/uploads/*
+!backend/storage/uploads/.gitkeep
+
+# Environment / local config & OS junk
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log
