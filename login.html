@@ -1,0 +1,64 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · CampusHub</title>
+  <script type="module" crossorigin src="/assets/login.html-Dg31AxN1.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/ui-B9B2iJ8w.js?v=2">
+  <link rel="stylesheet" crossorigin href="/assets/ui-CqkCpKnv.css?v=14">
+  <link rel="icon" type="image/jpeg" href="/assets/campushub-logo.jpg">
+</head>
+<body>
+<div class="auth-wrap-single">
+  <div class="auth-panel">
+    <div class="auth-logo-wrap">
+      <img src="/assets/wcu-logo.jpg" alt="Wachemo University Logo" class="auth-logo">
+    </div>
+    <div class="auth-card">
+      <h2>Sign in</h2>
+      <p class="sub">Use your WCU login ID and password.</p>
+      <div class="alert" id="alert" role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="field" data-name="login_id">
+          <label for="login_id">Login ID *</label>
+          <input id="login_id" name="login_id" type="text" autocomplete="username"
+                 placeholder="e.g. WCU26A001" required autofocus>
+          <div class="hint" id="id-hint">Every ID starts with WCU.</div>
+          <div class="error" data-error-for="login_id"></div>
+        </div>
+
+        <div class="field" data-name="password">
+          <label for="password">Password *</label>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button type="button" class="password-toggle" data-toggle="password">Show</button>
+          </div>
+          <div class="error" data-error-for="password"></div>
+        </div>
+
+        <button class="btn btn-block btn-lg" id="submit-btn" type="submit">Sign in</button>
+      </form>
+
+      <div class="auth-foot">
+        <a href="/">← Back to home</a> · 
+        No account yet? <a href="/register.html">Register as a student</a><br>
+        <span class="small muted">Students, instructors &amp; HODs — one page. Administrators use the separate console.</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-root"></div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

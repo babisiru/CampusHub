@@ -1,0 +1,17 @@
+.academic-group { margin: 20px 0; }
+.academic-group > h2, .academic-group > h3 { margin: 0 0 10px; }
+.academic-subgroup { margin: 12px 0 18px; padding: 15px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elevated); }
+.academic-subgroup h3, .academic-subgroup h4 { margin: 0 0 10px; }
+.academic-count { color: var(--text-muted); font-size: .8rem; font-weight: 500; margin-left: 8px; }
+.academic-table-wrap { overflow-x: auto; }
+.academic-table { width: 100%; border-collapse: collapse; text-align: left; }
+.academic-table th, .academic-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.academic-table th { color: var(--text-muted); font-size: .82rem; }
+.course-import-panel { margin: 16px 0; padding: 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elevated); }
+.course-import-panel .field { margin: 12px 0; }
+.course-import-panel textarea { width: 100%; min-height: 110px; }
+.course-import-result { margin-top: 10px; white-space: pre-wrap; }
+dialog.course-import-panel { width:min(520px, 92vw); max-height:85vh; overflow:auto; color:var(--text); }
+dialog.course-import-panel::backdrop { background:rgba(0,0,0,.45); }
+dialog.course-import-panel label { display:block; margin:12px 0; }
+dialog.course-import-panel textarea { min-height:110px; }
