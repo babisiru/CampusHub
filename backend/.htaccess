@@ -1,0 +1,2 @@
+# Backend files, credentials and backups must never be served by Apache.
+Require all denied

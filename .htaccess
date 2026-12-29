@@ -1,0 +1,6 @@
+# Copy this file to .htaccess in the public docroot (the folder that holds the built frontend).
+# Requires mod_rewrite and AllowOverride All for the docroot.
+Options -Indexes
+RewriteEngine On
+# Route every /api/... request to the API front controller (api/index.php in this folder).
+RewriteRule ^api/ api/index.php [L]

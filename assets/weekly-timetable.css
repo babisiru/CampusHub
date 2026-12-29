@@ -1,0 +1,32 @@
+.week-filters {display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.week-filter {display:grid;gap:4px;font-size:.8rem;color:var(--text-muted)}
+.week-filter select {min-width:115px}
+.week-scroll {overflow-x:auto;border:1px solid var(--border,#d4dae3);border-radius:14px;margin:12px 0}
+.week-table {width:100%;min-width:800px;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.week-table th,.week-table td {border-right:1px solid var(--border,#d4dae3);border-bottom:1px solid var(--border,#d4dae3)}
+.week-table tr > :last-child {border-right:0}
+.week-table tbody tr:last-child > * {border-bottom:0}
+.week-table thead th,.week-time {
+  background:var(--bg-muted,#eff1f5);color:var(--text-muted,#52667f);font-weight:600;text-align:center
+}
+.week-table thead th {height:64px;text-transform:uppercase;font-size:.78rem;letter-spacing:.02em}
+.week-table th:first-child {width:90px}
+.week-time {font-size:.84rem;vertical-align:middle}
+.week-cell {position:relative;vertical-align:top;padding:10px;background:var(--bg-elevated,#fafafa)}
+.week-class {
+  display:grid;gap:3px;width:100%;min-height:100px;text-align:left;align-content:center;
+  border:0;border-radius:10px;padding:11px 12px;background:#2860d4;color:#fff;
+  font-size:.83rem;line-height:1.3;cursor:pointer;overflow-wrap:anywhere;margin-bottom:5px
+}
+.week-class strong {font-size:.91rem;color:#fff}
+.week-class:hover {background:#1e4db5}
+div.week-class {cursor:default}
+.week-class:focus-visible,.week-add-empty:focus-visible,.week-add-inline:focus-visible {outline:3px solid #67a8ff;outline-offset:2px}
+.week-add-empty {width:100%;min-height:60px;border:1px dashed transparent;border-radius:8px;background:transparent;color:transparent;cursor:pointer}
+.week-add-empty:hover,.week-add-empty:focus-visible {color:var(--text-muted);border-color:var(--border)}
+.week-add-inline {border:0;background:transparent;color:var(--text-muted);font-size:.75rem;cursor:pointer}
+.week-dialog {border:1px solid var(--border);border-radius:12px;padding:20px;color:var(--text);background:var(--bg-elevated,#fff);max-width:90vw}
+.week-dialog::backdrop {background:rgba(0,0,0,.45)}
+@media (hover:none) {
+  .week-add-empty {color:var(--text-muted);border-color:var(--border)}
+}

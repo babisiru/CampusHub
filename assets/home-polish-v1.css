@@ -1,0 +1,58 @@
+.public-nav .home-theme-toggle {
+  border: 1px solid rgba(255,255,255,.55);
+  background: rgba(0,27,72,.38);
+  color: #fff;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  display: inline-grid;
+  place-items: center;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.home-theme-toggle svg { width: 20px; height: 20px; }
+.home-theme-toggle .theme-sun, [data-theme=dark] .home-theme-toggle .theme-moon { display: none; }
+[data-theme=dark] .home-theme-toggle .theme-sun { display: block; }
+.home-theme-toggle:hover { background: #02457a; }
+.home-theme-toggle:focus-visible { outline: 3px solid #97cadb; outline-offset: 3px; }
+.home-project-list {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 4px 2px 14px;
+  scroll-snap-type: x proximity;
+}
+.home-project-card {
+  flex: 0 0 clamp(245px, 32%, 355px);
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow);
+  scroll-snap-align: start;
+}
+.home-project-media { height: 175px; overflow: hidden; background: var(--bg-muted); }
+.home-project-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.home-project-placeholder {
+  width: 100%; height: 100%; display: grid; place-items: center;
+  color: var(--text-faint);
+  background: linear-gradient(135deg, var(--bg-muted), var(--primary-soft));
+}
+.home-project-placeholder svg { width: 48px; height: 48px; }
+.home-project-body { padding: 17px 18px 19px; }
+.home-project-body h3 { margin: 0 0 13px; color: var(--text); overflow-wrap: anywhere; }
+.home-project-meta { display: flex; flex-wrap: wrap; gap: 5px 8px; margin: 5px 0; color: var(--text); font-size: .9rem; }
+.home-project-label { color: var(--text-muted); font-weight: 600; }
+.home-project-label::after { content: ':'; }
+.home-project-message { color: var(--text-muted); padding: 12px; }
+[data-theme=dark] .public-nav { background: rgba(11,23,38,.88) !important; }
+[data-theme=dark] .public-nav.scrolled { background: rgba(11,23,38,.97) !important; }
+@media (max-width: 650px) {
+  .home-project-card { flex-basis: min(82vw, 320px); }
+  .public-nav .home-theme-toggle { padding: 6px 8px; font-size: .78rem; }
+}

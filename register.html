@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student registration · CampusHub</title>
+  <script type="module" crossorigin src="/assets/register.html-wU1wXrbW.js?v=4"></script>
+  <link rel="modulepreload" crossorigin href="/assets/ui-B9B2iJ8w.js?v=2">
+  <link rel="stylesheet" crossorigin href="/assets/ui-CqkCpKnv.css?v=14">
+  <link rel="icon" type="image/jpeg" href="/assets/campushub-logo.jpg">
+</head>
+<body>
+<div class="auth-wrap">
+  <aside class="auth-side auth-side-shape">
+    <div class="brand" style="display:flex;gap:12px;align-items:center;margin-bottom:26px">
+      <img src="/assets/campushub-logo.jpg" alt="CampusHub Logo" class="brand-logo" style="width:44px;height:44px;border-radius:11px">
+      <div><strong style="font-size:1.3rem">CampusHub</strong><br><small style="color:#a8c3b3">Wachemo University</small></div>
+    </div>
+    <h1>Register with your official student ID</h1>
+    <p>Registration succeeds only if your Student ID appears on your department's official student
+    list. Your ID must start with <strong>WCU</strong>.</p>
+    <ul>
+      <li>Instant account — no approval waiting</li>
+      <li>Register courses during the official window</li>
+      <li>Get materials, submit assignments, follow announcements</li>
+    </ul>
+    <p class="small" style="color:#8fb09d;margin-top:24px">
+      Already registered? <a href="/login.html" style="color:var(--gold-400);font-weight:700">Sign in</a>
+    </p>
+  </aside>
+
+  <div class="auth-panel">
+    <div class="auth-card" style="width:min(520px,100%)">
+      <h2>Student registration</h2>
+      <p class="sub">Only students register here. Instructors and HODs receive accounts from the administration.</p>
+      <div class="alert" id="alert" role="alert"></div>
+
+      <form id="register-form" novalidate>
+        <div class="field" data-name="full_name">
+          <label for="full_name">Full name *</label>
+          <input id="full_name" name="full_name" type="text" autocomplete="name" placeholder="As it appears on the official list" required>
+          <div class="error" data-error-for="full_name"></div>
+        </div>
+
+        <div class="form-row">
+          <div class="field" data-name="student_id">
+            <label for="student_id">Student ID *</label>
+            <input id="student_id" name="student_id" type="text" placeholder="WCU………" required
+                   style="text-transform:uppercase">
+            <div class="hint" id="id-hint">Must start with WCU.</div>
+            <div class="error" data-error-for="student_id"></div>
+          </div>
+          <div class="field" data-name="department_id">
+            <label for="department_id">Department *</label>
+            <select id="department_id" name="department_id" required>
+              <option value="">— loading departments —</option>
+            </select>
+            <div class="error" data-error-for="department_id"></div>
+          </div>
+        </div>
+        <div class="form-row" style="grid-template-columns:1fr 1fr 1fr">
+          <div class="field" data-name="year">
+            <label for="year">Year *</label>
+            <select id="year" name="year" required>
+              <option value="">— select —</option>
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year">2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+              <option value="4th Year">4th Year</option>
+              <option value="5th Year">5th Year</option>
+            </select>
+            <div class="error" data-error-for="year"></div>
+          </div>
+          <div class="field" data-name="section">
+            <label for="section">Section *</label>
+            <select id="section" name="section" required>
+              <option value="">— select —</option>
+            </select>
+            <div class="error" data-error-for="section"></div>
+          </div>
+          <div class="field" data-name="gender">
+            <label for="gender">Gender *</label>
+            <select id="gender" name="gender" required>
+              <option value="">— select —</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+            <div class="error" data-error-for="gender"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field" data-name="phone">
+            <label for="phone">Phone number *</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+251 …" required>
+            <div class="error" data-error-for="phone"></div>
+          </div>
+          <div class="field" data-name="email">
+            <label for="email">Email <span class="muted small">(optional)</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+            <div class="error" data-error-for="email"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field" data-name="password">
+            <label for="password">Password *</label>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" autocomplete="new-password" required>
+              <button type="button" class="password-toggle" data-toggle="password">Show</button>
+            </div>
+            <div class="hint" id="pw-hint">At least 8 characters.</div>
+            <div class="error" data-error-for="password"></div>
+          </div>
+          <div class="field" data-name="confirm_password">
+            <label for="confirm_password">Confirm password *</label>
+            <div class="password-wrap">
+              <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required>
+              <button type="button" class="password-toggle" data-toggle="confirm_password">Show</button>
+            </div>
+            <div class="error" data-error-for="confirm_password"></div>
+          </div>
+        </div>
+
+        <button class="btn btn-block btn-lg" id="submit-btn" type="submit">Create my account</button>
+      </form>
+
+      <div class="auth-foot">
+        <a href="/">← Back to home</a> · Already have an account? <a href="/login.html">Sign in</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-root"></div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
