@@ -1,0 +1,1 @@
+import"../ui-B9B2iJ8w.js";import{i as o}from"../shell-VG5Lo5fR.js?v=9";import{m as t}from"../bookmarks-DW8mZ4XN.js";await o("instructor","bookmarks","Bookmarks");await t(document.getElementById("content"),{role:"instructor"});

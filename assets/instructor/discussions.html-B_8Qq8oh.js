@@ -1,0 +1,1 @@
+import"../ui-B9B2iJ8w.js";import{i as s}from"../shell-VG5Lo5fR.js?v=9";import{m as t}from"../discussions-BRl5P0yo.js?v=4";import"../forms-DkOWG7g1.js";const{user:i}=await s("instructor","discussions","Discussions");await t(document.getElementById("content"),{role:"instructor",user:i});

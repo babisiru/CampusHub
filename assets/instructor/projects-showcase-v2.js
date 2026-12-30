@@ -1,0 +1,1 @@
+import"../ui-B9B2iJ8w.js";import{i as t}from"../shell-VG5Lo5fR.js?v=9";import{m as o}from"../project-showcase-v2.js";import"../forms-DkOWG7g1.js";const{user:r}=await t("instructor","projects","Project Showcase");await o(document.getElementById("content"),{role:"instructor",user:r});
