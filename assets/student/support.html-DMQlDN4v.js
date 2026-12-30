@@ -1,0 +1,1 @@
+import"../ui-B9B2iJ8w.js";import{i as t}from"../shell-VG5Lo5fR.js?v=9";import{m as o}from"../support-D4Eid609.js";const{user:e}=await t("student","support","Support");await o(document.getElementById("content"),{user:e,role:"student"});
