@@ -24,7 +24,7 @@
         <div class="field" data-name="login_id">
           <label for="login_id">Login ID *</label>
           <input id="login_id" name="login_id" type="text" autocomplete="username"
-                 placeholder="e.g. WCU26A001" required autofocus>
+                 placeholder="e.g. WCU26A001" aria-describedby="id-hint" required autofocus>
           <div class="hint" id="id-hint">Every ID starts with WCU.</div>
           <div class="error" data-error-for="login_id"></div>
         </div>
@@ -33,7 +33,7 @@
           <label for="password">Password *</label>
           <div class="password-wrap">
             <input id="password" name="password" type="password" autocomplete="current-password" required>
-            <button type="button" class="password-toggle" data-toggle="password">Show</button>
+            <button type="button" class="password-toggle" data-toggle="password" aria-label="Show password">Show</button>
           </div>
           <div class="error" data-error-for="password"></div>
         </div>
