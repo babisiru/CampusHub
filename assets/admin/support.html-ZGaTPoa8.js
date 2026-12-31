@@ -1,0 +1,1 @@
+import"../ui-B9B2iJ8w.js";import{i as t}from"../shell-VG5Lo5fR.js?v=9";import{m as e}from"../support-D4Eid609.js";const{user:o}=await t("admin","support","Support Desk");await e(document.getElementById("content"),{user:o,role:"admin",queue:!0,categories:!0});

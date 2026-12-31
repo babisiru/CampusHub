@@ -1,0 +1,1 @@
+import"../ui-B9B2iJ8w.js";import{i as t}from"../shell-VG5Lo5fR.js?v=9";import{m as o}from"../reports-CcF1HnLb.js";const{user:i}=await t("admin","reports","Reports");await o(document.getElementById("content"),{role:"admin"});
