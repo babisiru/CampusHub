@@ -22,7 +22,11 @@ final class NotificationService
      */
     public static function many(array $userIds, string $type, string $title, ?string $body = null, ?string $link = null): void
     {
-        $ids = array_values(array_unique(array_filter(array_map('intval', $userIds))));
+        $actor = Auth::id();
+        $ids = array_values(array_filter(
+            array_unique(array_map('intval', $userIds)),
+            static fn(int $uid): bool => $uid > 0 && ($actor === null || $uid !== $actor)
+        ));
         if (!$ids) return;
         Database::tx(function () use ($ids, $type, $title, $body, $link) {
             foreach ($ids as $uid) {

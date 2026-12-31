@@ -80,9 +80,12 @@ final class SupportController
 
     public function categories(Request $req): void
     {
-        $rows = Database::rows(
-            'SELECT id, name, audience FROM support_categories WHERE is_active = 1 ORDER BY audience, name'
-        );
+        $user = Auth::requireUser();
+        $hasDept = $this->requesterDept($user) !== null;
+        $sql = $hasDept
+            ? 'SELECT id, name, audience FROM support_categories WHERE is_active = 1 ORDER BY audience, name'
+            : "SELECT id, name, audience FROM support_categories WHERE is_active = 1 AND audience = 'system' ORDER BY name";
+        $rows = Database::rows($sql);
         foreach ($rows as &$r) $r['id'] = (int) $r['id'];
         Response::json(['items' => $rows]);
     }

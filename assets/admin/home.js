@@ -74,6 +74,7 @@ function render(){
   for(const [k,lbl] of [
     ["hero",`Hero Slides (${(state.hero_slides||[]).length})`],
     ["sections",`Layout & Sections (${(state.sections||[]).length})`],
+    ["page","About, Brand & Features"],
     ["contact","Contact & Footer"]
   ]){
     tabs.append(el("button",{
@@ -86,6 +87,7 @@ function render(){
 
   if(tab==="hero") renderHero();
   else if(tab==="sections") renderSections();
+  else if(tab==="page") renderPageContent();
   else renderContact();
 }
 
@@ -226,6 +228,49 @@ function renderSections(){
     wrap.append(card);
   });
   root.append(wrap);
+}
+
+function renderPageContent(){
+  const br=state.brand||(state.brand={title:"CampusHub",subtitle:"Wachemo University"});
+  const about=Array.isArray(state.about_cards)?state.about_cards:(state.about_cards=[]);
+  const feat=state.features||(state.features={group1_cards:[],group2_cards:[]});
+  const g1=Array.isArray(feat.group1_cards)?feat.group1_cards:(feat.group1_cards=[]);
+  const g2=Array.isArray(feat.group2_cards)?feat.group2_cards:(feat.group2_cards=[]);
+
+  root.append(
+    el("div",{class:"card hm-card"},[
+      el("div",{class:"hm-card-head"},[el("h3",{text:"Header Brand",style:"margin:0"})]),
+      el("div",{class:"grid grid-2",style:"gap:14px"},[
+        fieldInput("Brand title",br.title,v=>{br.title=v;}),
+        fieldInput("Brand subtitle",br.subtitle,v=>{br.subtitle=v;}),
+      ])
+    ]),
+    el("div",{class:"card hm-card"},[
+      el("div",{class:"hm-card-head"},[el("h3",{text:"About Cards",style:"margin:0"})]),
+      el("div",{class:"grid grid-3",style:"gap:14px"},about.map((c,i)=>el("div",{},[
+        fieldInput(`Card ${i+1} heading`,c.title,v=>{c.title=v;}),
+        fieldInput(`Card ${i+1} text`,c.text,v=>{c.text=v;},{type:"textarea",rows:4}),
+      ])))
+    ]),
+    el("div",{class:"card hm-card"},[
+      el("div",{class:"hm-card-head"},[el("h3",{text:"Features — Group 1",style:"margin:0"})]),
+      fieldInput("Group 1 heading",feat.group1_title,v=>{feat.group1_title=v;}),
+      fieldInput("Group 1 subtitle",feat.group1_subtitle,v=>{feat.group1_subtitle=v;},{type:"textarea",rows:3}),
+      el("div",{class:"grid grid-3",style:"gap:14px"},g1.map((c,i)=>el("div",{},[
+        fieldInput(`Card ${i+1} heading`,c.title,v=>{c.title=v;}),
+        fieldInput(`Card ${i+1} text`,c.text,v=>{c.text=v;},{type:"textarea",rows:3}),
+      ])))
+    ]),
+    el("div",{class:"card hm-card"},[
+      el("div",{class:"hm-card-head"},[el("h3",{text:"Features — Group 2",style:"margin:0"})]),
+      fieldInput("Group 2 heading",feat.group2_title,v=>{feat.group2_title=v;}),
+      fieldInput("Group 2 subtitle",feat.group2_subtitle,v=>{feat.group2_subtitle=v;},{type:"textarea",rows:3}),
+      el("div",{class:"grid grid-3",style:"gap:14px"},g2.map((c,i)=>el("div",{},[
+        fieldInput(`Card ${i+1} heading`,c.title,v=>{c.title=v;}),
+        fieldInput(`Card ${i+1} text`,c.text,v=>{c.text=v;},{type:"textarea",rows:3}),
+      ])))
+    ])
+  );
 }
 
 function renderContact(){

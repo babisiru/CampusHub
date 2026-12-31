@@ -97,7 +97,7 @@ final class EventsController
     private function notifyEvent(int $eventId, string $action, string $title, array $event, ?int $dept): void
     {
         $link = '/events.html';
-        if ($action === 'created' || $action === 'published') {
+        if ($action === 'published') {
             $type = 'event';
             if (($event['audience'] ?? '') === 'department' && $dept) {
                 NotificationService::many(NotificationService::deptUsers($dept), $type, $title, $event['description'] ?? null, $link);

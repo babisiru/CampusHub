@@ -55,10 +55,8 @@ html,body{height:auto;min-height:100%;}
 .hero-slide{display:block!important;min-width:100%;flex-shrink:0;padding:0 8px;animation:none!important;}
 
 /* ==========================================================================
-   CampusHub — Professional University Web Design Layer
-   Palette: Deep Navy #001B48 · Cobalt #02457A · Cerulean #018ABE
-            Soft Sky #97CADB · Pale Ice #D6E8EE
-   ========================================================================== */
+   CampusHub Layer Palette
+ */
 :root {
   --bg: #F4F7FA;
   --bg-elevated: #FFFFFF;
@@ -487,3 +485,16 @@ input, select, textarea { font-weight: 400; border-radius: 6px; border-color: va
 @media (max-width:1100px){.adm-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.adm-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.adm-split{grid-template-columns:1fr;}}
 @media (max-width:640px){.adm-kpi-grid,.adm-hub-grid{grid-template-columns:1fr;}}
 input[type="password"]::-ms-reveal,input[type="password"]::-ms-clear{display:none;}
+
+.sidebar-toggle { color: #D6E8EE; flex-shrink: 0; margin-left: auto; }
+.sidebar-toggle:hover { background: rgba(255,255,255,.12); color: #ffffff; }
+.layout.sidebar-collapsed .sidebar { width: 0; min-width: 0; overflow: hidden; border-right: 0; }
+.layout.sidebar-collapsed .menu-toggle { display: inline-flex; }
+
+.main-wrap .content { max-width: none; width: 100%; }
+.notif-panel { background: var(--bg-elevated) !important; z-index: 120; }
+.avatar { overflow: hidden; flex-shrink: 0; }
+.avatar-img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+.profile-avatar-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.profile-avatar-preview { width: 72px; height: 72px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.5rem; overflow: hidden; border: 2px solid var(--border); flex-shrink: 0; }
+.profile-avatar-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }

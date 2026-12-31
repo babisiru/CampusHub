@@ -31,7 +31,7 @@ final class HodController
                 "SELECT COUNT(*) FROM course_registrations r
                  JOIN course_offerings o ON o.id = r.offering_id
                  JOIN courses c ON c.id = o.course_id
-                 WHERE c.department_id = ? AND r.status = 'active'",
+                 WHERE c.department_id = ? AND c.status = 'active' AND r.status = 'active'",
                 'i',
                 [$dept]
             ),
@@ -682,6 +682,21 @@ final class HodController
             throw $e;
         }
         $id = Database::insertId();
+        $yr = Database::row('SELECT id FROM academic_years ORDER BY is_current DESC, starts_on DESC, id DESC LIMIT 1');
+        if ($yr !== null) {
+            $sem = Database::row(
+                'SELECT id FROM semesters WHERE academic_year_id = ? ORDER BY term_order ASC, id DESC LIMIT 1',
+                'i',
+                [(int) $yr['id']]
+            );
+            if ($sem !== null) {
+                Database::exec(
+                    'INSERT IGNORE INTO course_offerings (course_id, academic_year_id, semester_id, status) VALUES (?, ?, ?, \'planned\')',
+                    'iii',
+                    [$id, (int) $yr['id'], (int) $sem['id']]
+                );
+            }
+        }
         Audit::log('course.create', 'courses', $id, ['department_id' => $dept]);
         Response::json(['id' => $id], 201);
     }
@@ -699,7 +714,20 @@ final class HodController
             throw HttpError::unprocessable('NOTHING_TO_UPDATE', 'Send a title or a status to update.');
         }
         if ($title !== '') Database::exec('UPDATE courses SET title = ? WHERE id = ?', 'si', [$title, $id]);
-        if (in_array($status, ['active', 'retired'], true)) {
+        if ($status === 'retired') {
+            Database::tx(function () use ($id) {
+                Database::exec("UPDATE courses SET status = 'retired' WHERE id = ?", 'i', [$id]);
+                Database::exec("UPDATE course_offerings SET status = 'closed' WHERE course_id = ?", 'i', [$id]);
+                Database::exec(
+                    "UPDATE course_registrations r
+                     JOIN course_offerings o ON o.id = r.offering_id
+                     SET r.status = 'dropped', r.changed_at = NOW(), r.changed_by = ?
+                     WHERE o.course_id = ? AND r.status = 'active'",
+                    'ii',
+                    [Auth::id(), $id]
+                );
+            });
+        } elseif ($status === 'active') {
             Database::exec('UPDATE courses SET status = ? WHERE id = ?', 'si', [$status, $id]);
         }
         $credits = $req->int('credits');
@@ -722,7 +750,7 @@ final class HodController
              JOIN courses c ON c.id = o.course_id
              JOIN academic_years y ON y.id = o.academic_year_id
              JOIN semesters s ON s.id = o.semester_id
-             WHERE c.department_id = ?
+             WHERE c.department_id = ? AND c.status = 'active'
              ORDER BY y.starts_on DESC, s.term_order, c.code",
             'i',
             [$dept]
@@ -832,6 +860,14 @@ final class HodController
         $dept = $this->dept();
         $id = (int) $req->param('id');
         $this->ownOffering($id, $dept);
+        $cStatus = Database::value(
+            'SELECT c.status FROM course_offerings o JOIN courses c ON c.id = o.course_id WHERE o.id = ?',
+            'i',
+            [$id]
+        );
+        if ($cStatus !== 'active') {
+            throw HttpError::conflict('COURSE_RETIRED', 'Cannot assign an instructor to a retired course.');
+        }
         $userId = (int) $req->input('user_id');
         if ($userId <= 0) throw HttpError::badRequest('VALIDATION_FAILED', 'user_id is required.');
 
@@ -913,7 +949,7 @@ final class HodController
              JOIN batches b ON b.id = sec.batch_id
              JOIN rooms r ON r.id = cs.room_id
              LEFT JOIN users u ON u.id = cs.instructor_id
-             WHERE c.department_id = ?
+             WHERE c.department_id = ? AND c.status = 'active'
              ORDER BY y.is_current DESC, y.starts_on DESC, sem.term_order,
                       FIELD(cs.day_of_week,'monday','tuesday','wednesday','thursday','friday','saturday','sunday'), cs.start_time",
             'i',
@@ -990,7 +1026,7 @@ final class HodController
              JOIN sections sec ON sec.id = e.section_id
              JOIN rooms r ON r.id = e.room_id
              LEFT JOIN users u ON u.id = e.instructor_id
-             WHERE c.department_id = ?
+             WHERE c.department_id = ? AND c.status = 'active'
              ORDER BY e.exam_date, e.start_time",
             'i',
             [$dept]

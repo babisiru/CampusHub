@@ -18,6 +18,7 @@ final class Files
         'png'  => ['image/png'],
         'jpg'  => ['image/jpeg'],
         'jpeg' => ['image/jpeg'],
+        'zip'  => ['application/zip', 'application/x-zip-compressed', 'application/octet-stream'],
     ];
 
     private const BLOCKED_MIMES = [
@@ -45,7 +46,7 @@ final class Files
      * @return array{original:string, path:string, mime:string, size:int}
      * @throws HttpError 413/415/400
      */
-    public static function storeUpload(array $file, string $subdir): array
+    public static function storeUpload(array $file, string $subdir, array $extraExtensions = []): array
     {
         $err = (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE);
         if ($err !== UPLOAD_ERR_OK) {
@@ -65,7 +66,10 @@ final class Files
 
         $original = self::sanitizeName((string) ($file['name'] ?? 'file'));
         $ext = strtolower(pathinfo($original, PATHINFO_EXTENSION));
-        $allowed = self::allowedExtensions();
+        $allowed = array_values(array_unique(array_merge(
+            self::allowedExtensions(),
+            array_map('strtolower', $extraExtensions)
+        )));
         if (!in_array($ext, $allowed, true)) {
             throw new HttpError(415, 'FILE_TYPE_NOT_ALLOWED',
                 'File type not allowed. Allowed: ' . strtoupper(implode(', ', $allowed)) . '.');

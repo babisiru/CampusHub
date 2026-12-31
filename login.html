@@ -13,7 +13,7 @@
 <div class="auth-wrap-single">
   <div class="auth-panel">
     <div class="auth-logo-wrap">
-      <img src="/assets/wcu-logo.jpg" alt="Wachemo University Logo" class="auth-logo">
+      <a href="/" title="Back to home" aria-label="Back to home"><img src="/assets/wcu-logo.jpg" alt="Wachemo University Logo" class="auth-logo"></a>
     </div>
     <div class="auth-card">
       <h2>Sign in</h2>
@@ -24,7 +24,7 @@
         <div class="field" data-name="login_id">
           <label for="login_id">Login ID *</label>
           <input id="login_id" name="login_id" type="text" autocomplete="username"
-                 placeholder="e.g. WCU26A001" aria-describedby="id-hint" required autofocus>
+                 placeholder="e.g. WCU26A001" required autofocus>
           <div class="hint" id="id-hint">Every ID starts with WCU.</div>
           <div class="error" data-error-for="login_id"></div>
         </div>
@@ -33,7 +33,7 @@
           <label for="password">Password *</label>
           <div class="password-wrap">
             <input id="password" name="password" type="password" autocomplete="current-password" required>
-            <button type="button" class="password-toggle" data-toggle="password" aria-label="Show password">Show</button>
+            <button type="button" class="password-toggle" data-toggle="password">Show</button>
           </div>
           <div class="error" data-error-for="password"></div>
         </div>
@@ -42,9 +42,7 @@
       </form>
 
       <div class="auth-foot">
-        <a href="/">← Back to home</a> · 
-        No account yet? <a href="/register.html">Register as a student</a><br>
-        <span class="small muted">Students, instructors &amp; HODs — one page. Administrators use the separate console.</span>
+        No account yet? <a href="/register.html">Sign up</a><br>
       </div>
     </div>
   </div>

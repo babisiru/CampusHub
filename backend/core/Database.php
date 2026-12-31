@@ -1,6 +1,6 @@
 <?php
 /**
- * mysqli connection + helpers. Prepared statements only — no PDO (spec §3).
+ * mysqli connection + helpers. Prepared statements only.
  */
 final class Database
 {

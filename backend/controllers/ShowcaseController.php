@@ -417,7 +417,7 @@ final class ShowcaseController
         if ($file === null) {
             throw HttpError::unprocessable('VALIDATION_FAILED', 'file is required.', ['file' => 'File required.']);
         }
-        $stored = Files::storeUpload($file, 'projects');
+        $stored = Files::storeUpload($file, 'projects', $kind === 'file' ? ['zip'] : []);
         if ($kind === 'cover' && !in_array($stored['mime'], ['image/jpeg', 'image/png'], true)) {
             Files::deleteStored($stored['path']);
             throw HttpError::unprocessable('INVALID_COVER', 'The cover must be a JPG or PNG image.');
