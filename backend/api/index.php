@@ -80,6 +80,8 @@ $router->post('/api/auth/login', [AuthController::class, 'login'], ['csrf']);
 $router->post('/api/auth/logout', [AuthController::class, 'logout'], ['auth', 'csrf']);
 $router->get('/api/auth/session', [AuthController::class, 'session'], ['auth']);
 $router->post('/api/auth/password', [AuthController::class, 'changePassword'], ['auth', 'csrf']);
+$router->post('/api/auth/avatar', [AuthController::class, 'uploadAvatar'], ['auth', 'csrf']);
+$router->get('/api/auth/avatar/{id}', [AuthController::class, 'showAvatar']);
 $router->post('/api/auth/temp-password', [AuthController::class, 'issueTempPassword'], ['auth', 'csrf']);
 
 /* ---------- administrator console auth (separate endpoint, spec §6) ---------- */
@@ -257,7 +259,7 @@ $router->get('/api/support/tickets/{id}', [SupportController::class, 'show'], ['
 $router->post('/api/support/tickets/{id}/reply', [SupportController::class, 'reply'], ['auth', 'csrf']);
 $router->post('/api/support/tickets/{id}/status', [SupportController::class, 'updateStatus'], ['auth', 'csrf']);
 $router->post('/api/support/tickets/{id}/assign', [SupportController::class, 'assign'], ['auth', 'csrf']);
-$router->get('/api/hod/support/tickets', [SupportController::class, 'handlerIndex'], ['admin']);
+$router->get('/api/hod/support/tickets', [SupportController::class, 'handlerIndex'], ['hod']);
 $router->get('/api/admin/support/tickets', [SupportController::class, 'handlerIndex'], ['admin']);
 $router->get('/api/admin/support-categories', [SupportController::class, 'adminCategoriesIndex'], ['admin']);
 $router->post('/api/admin/support-categories', [SupportController::class, 'adminCategoriesCreate'], ['admin', 'csrf']);

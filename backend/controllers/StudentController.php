@@ -414,7 +414,7 @@ final class StudentController
         $statusFilter = $req->queryStr('status'); // pending | submitted | returned | all
 
         $rows = Database::rows(
-            "SELECT a.id, a.title, a.description, a.deadline_at, a.status,
+            "SELECT a.id, a.title, a.description, a.deadline_at, a.published_at, a.status,
                     c.code AS course_code, c.title AS course_title,
                     author.full_name AS author_name, d.name AS department_name,
                     s.id AS submission_id, s.status AS submission_status, s.submitted_at,
@@ -463,7 +463,7 @@ final class StudentController
         $stu = $this->student();
         $id = (int) $req->param('id');
         $a = Database::rows(
-            "SELECT a.id, a.title, a.description, a.deadline_at, a.status, a.published_at,
+            "SELECT a.id, a.title, a.description, a.deadline_at, a.published_at, a.status, a.published_at,
                     c.code AS course_code, c.title AS course_title,
                     author.full_name AS author_name, d.name AS department_name
              FROM assignments a

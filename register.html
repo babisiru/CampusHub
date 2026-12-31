@@ -12,10 +12,10 @@
 <body>
 <div class="auth-wrap">
   <aside class="auth-side auth-side-shape">
-    <div class="brand" style="display:flex;gap:12px;align-items:center;margin-bottom:26px">
+    <a class="brand" href="/" title="Back to home" style="display:flex;gap:12px;align-items:center;margin-bottom:26px;text-decoration:none;color:inherit">
       <img src="/assets/campushub-logo.jpg" alt="CampusHub Logo" class="brand-logo" style="width:44px;height:44px;border-radius:11px">
       <div><strong style="font-size:1.3rem">CampusHub</strong><br><small style="color:#a8c3b3">Wachemo University</small></div>
-    </div>
+    </a>
     <h1>Register with your official student ID</h1>
     <p>Registration succeeds only if your Student ID appears on your department's official student
     list. Your ID must start with <strong>WCU</strong>.</p>
@@ -46,7 +46,7 @@
           <div class="field" data-name="student_id">
             <label for="student_id">Student ID *</label>
             <input id="student_id" name="student_id" type="text" placeholder="WCU………" required
-                   aria-describedby="id-hint" style="text-transform:uppercase">
+                   style="text-transform:uppercase">
             <div class="hint" id="id-hint">Must start with WCU.</div>
             <div class="error" data-error-for="student_id"></div>
           </div>
@@ -106,8 +106,8 @@
           <div class="field" data-name="password">
             <label for="password">Password *</label>
             <div class="password-wrap">
-              <input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="pw-hint" required>
-              <button type="button" class="password-toggle" data-toggle="password" aria-label="Show password">Show</button>
+              <input id="password" name="password" type="password" autocomplete="new-password" required>
+              <button type="button" class="password-toggle" data-toggle="password">Show</button>
             </div>
             <div class="hint" id="pw-hint">At least 8 characters.</div>
             <div class="error" data-error-for="password"></div>
@@ -116,7 +116,7 @@
             <label for="confirm_password">Confirm password *</label>
             <div class="password-wrap">
               <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required>
-              <button type="button" class="password-toggle" data-toggle="confirm_password" aria-label="Show confirm password">Show</button>
+              <button type="button" class="password-toggle" data-toggle="confirm_password">Show</button>
             </div>
             <div class="error" data-error-for="confirm_password"></div>
           </div>
@@ -126,7 +126,7 @@
       </form>
 
       <div class="auth-foot">
-        <a href="/">← Back to home</a> · Already have an account? <a href="/login.html">Sign in</a>
+        Already have an account? <a href="/login.html">Sign in</a>
       </div>
     </div>
   </div>

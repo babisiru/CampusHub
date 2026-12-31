@@ -5,11 +5,11 @@
  * in this file (see README → Configuration).
  */
 return [
-    'env' => getenv('CH_ENV') ?: 'development',   // development | production
+    'env' => getenv('CH_ENV') ?: 'production',   //  production
 
     'db' => [
         'host'   => getenv('CH_DB_HOST') ?: '127.0.0.1',
-        'port'   => (int) (getenv('CH_DB_PORT') ?: 3306),
+        'port'   => (int) (getenv('CH_DB_PORT') ?: 3307),
         'socket' => getenv('CH_DB_SOCKET') ?: '',   // used when set (XAMPP/socket mode)
         'name'   => getenv('CH_DB_NAME') ?: 'campushub_db',
         'user'   => getenv('CH_DB_USER') ?: 'campushub',

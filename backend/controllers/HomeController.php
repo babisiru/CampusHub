@@ -103,6 +103,40 @@ final class HomeController
                 'description' => 'The secure departmental management system for students, instructors, Heads of Department and the University Administration.',
                 'copyright' => 'Wachemo University · CampusHub — English interface, Gregorian calendar.',
             ],
+            'brand' => [
+                'title' => 'CampusHub',
+                'subtitle' => 'Wachemo University',
+            ],
+            'about_cards' => [
+                [
+                    'title' => 'For students',
+                    'text' => 'Register for courses during the official window, follow your timetable and exams, download materials, submit assignments before the deadline, and keep up with department announcements.',
+                ],
+                [
+                    'title' => 'For instructors',
+                    'text' => 'Manage your course offerings, publish learning materials and assignments, review submissions with written feedback, and announce news to exactly the right audience.',
+                ],
+                [
+                    'title' => 'For Heads of Department',
+                    'text' => 'Run your department: official student lists, batches, sections and placements, offerings and instructor assignments, conflict-free schedules, approvals and department reports.',
+                ],
+            ],
+            'features' => [
+                'group1_title' => 'Materials & assignments',
+                'group1_subtitle' => 'Instructors upload lecture notes, slides, lab manuals and past papers per course offering. Students of the course search, view and download them instantly. Assignments are created with deadlines and attachments, submitted online — and returned with written feedback when rework is needed. Late submissions are rejected automatically; nobody has to chase anyone.',
+                'group1_cards' => [
+                    ['title' => 'Categorized materials', 'text' => 'Syllabus, notes, slides, labs, tutorials, past papers and references — searchable in seconds.'],
+                    ['title' => 'Deadline discipline', 'text' => 'Server-enforced deadlines, replaceable drafts, and clear pending/returned states.'],
+                    ['title' => 'Real feedback', 'text' => 'Every review carries written feedback; a returned submission gets a fresh deadline.'],
+                ],
+                'group2_title' => 'Events & clubs',
+                'group2_subtitle' => 'Department and university events — seminars, ceremonies, workshops, sports — are published with category, location, time and audience. Students discover clubs, request to join and follow club activities, while HODs and the Administrator keep everything organized and approved.',
+                'group2_cards' => [
+                    ['title' => 'Campus events', 'text' => 'Official calendar entries with locations, audiences and status — never a missed notice again.'],
+                    ['title' => 'Clubs', 'text' => 'Discover, request to join, and manage departmental and university-wide clubs.'],
+                    ['title' => 'Project showcase', 'text' => 'Students publish portfolio projects for approval — a proud, permanent department gallery.'],
+                ],
+            ],
         ];
     }
 
@@ -136,6 +170,9 @@ final class HomeController
             'sections' => is_array($body['sections'] ?? null) ? array_values($body['sections']) : self::defaultContent()['sections'],
             'contact' => is_array($body['contact'] ?? null) ? $body['contact'] : self::defaultContent()['contact'],
             'footer' => is_array($body['footer'] ?? null) ? $body['footer'] : self::defaultContent()['footer'],
+            'brand' => is_array($body['brand'] ?? null) ? $body['brand'] : self::defaultContent()['brand'],
+            'about_cards' => is_array($body['about_cards'] ?? null) ? array_values($body['about_cards']) : self::defaultContent()['about_cards'],
+            'features' => is_array($body['features'] ?? null) ? $body['features'] : self::defaultContent()['features'],
         ];
 
         // Sanitize hero slides

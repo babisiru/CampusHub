@@ -9,7 +9,7 @@ final class ProjectSubmission
             foreach (['project_file' => 'file', 'cover_image' => 'cover'] as $field => $kind) {
                 $upload = $req->file($field);
                 if ($upload === null) continue;
-                $file = Files::storeUpload($upload, 'projects');
+                $file = Files::storeUpload($upload, 'projects', $kind === 'file' ? ['zip'] : []);
                 $stored[$kind] = $file;
                 if ($kind === 'cover' && !in_array($file['mime'], ['image/jpeg', 'image/png'], true)) {
                     throw HttpError::unprocessable('INVALID_COVER', 'The cover must be a JPG or PNG image.');

@@ -204,6 +204,7 @@ final class Auth
                 'email' => $u['email'],
                 'phone' => $u['phone'],
                 'must_change_password' => (bool) $u['must_change_password'],
+                'avatar_url' => self::avatarUrl((int) $u['id']),
             ],
             'csrf' => Csrf::token(),
         ];
@@ -220,5 +221,17 @@ final class Auth
             $data['user']['department_id'] = $stu ? (int) $stu['department_id'] : null;
         }
         return $data;
+    }
+
+    public static function avatarUrl(int $userId): ?string
+    {
+        $dir = App::storagePath('uploads/avatars');
+        foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
+            $path = $dir . '/user_' . $userId . '.' . $ext;
+            if (is_file($path)) {
+                return '/api/auth/avatar/' . $userId . '?v=' . filemtime($path);
+            }
+        }
+        return null;
     }
 }

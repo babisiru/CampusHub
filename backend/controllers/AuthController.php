@@ -306,4 +306,61 @@ final class AuthController
             'must_change_password' => true,
         ]);
     }
+
+    /** POST /api/auth/avatar — allow any signed-in user to upload their profile image. */
+    public function uploadAvatar(Request $req): void
+    {
+        $user = Auth::requireUser();
+        $uid = (int) $user['id'];
+        $file = $req->file('image');
+        if (!$file || ($file['error'] ?? -1) !== UPLOAD_ERR_OK) {
+            throw HttpError::badRequest('VALIDATION_FAILED', 'Please select an image file to upload.');
+        }
+        if ((int) $file['size'] > 7 * 1048576) {
+            throw new HttpError(413, 'FILE_TOO_LARGE', 'Image must be 7 MB or smaller.');
+        }
+        $ext = strtolower(pathinfo((string) $file['name'], PATHINFO_EXTENSION));
+        $allowed = ['jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp'];
+        if (!isset($allowed[$ext])) {
+            throw new HttpError(415, 'FILE_TYPE_NOT_ALLOWED', 'Only JPG, PNG, or WEBP images are allowed.');
+        }
+        $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
+        if ($mime !== $allowed[$ext] || !is_uploaded_file($file['tmp_name'])) {
+            throw new HttpError(415, 'FILE_TYPE_NOT_ALLOWED', 'Image content does not match its extension.');
+        }
+        $dir = App::storagePath('uploads/avatars');
+        if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
+            throw new HttpError(500, 'UPLOAD_FAILED', 'Could not create upload directory.');
+        }
+        foreach (['jpg', 'jpeg', 'png', 'webp'] as $oldExt) {
+            $old = $dir . '/user_' . $uid . '.' . $oldExt;
+            if (is_file($old)) @unlink($old);
+        }
+        $dest = $dir . '/user_' . $uid . '.' . $ext;
+        if (!move_uploaded_file($file['tmp_name'], $dest)) {
+            throw new HttpError(500, 'UPLOAD_FAILED', 'Could not save uploaded image.');
+        }
+        Audit::log('profile.avatar', 'users', $uid, []);
+        Response::json(['avatar_url' => '/api/auth/avatar/' . $uid . '?v=' . time()]);
+    }
+
+    /** GET /api/auth/avatar/{id} — serve a user's profile image. */
+    public function showAvatar(Request $req): void
+    {
+        $uid = (int) $req->param('id');
+        if ($uid <= 0) throw HttpError::notFound('Avatar not found.');
+        $dir = App::storagePath('uploads/avatars');
+        $mimes = ['jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp'];
+        foreach ($mimes as $ext => $mime) {
+            $path = $dir . '/user_' . $uid . '.' . $ext;
+            if (is_file($path)) {
+                header('Content-Type: ' . $mime);
+                header('X-Content-Type-Options: nosniff');
+                header('Cache-Control: public, max-age=3600');
+                readfile($path);
+                exit;
+            }
+        }
+        throw HttpError::notFound('Avatar not found.');
+    }
 }
